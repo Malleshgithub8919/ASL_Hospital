@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply m-0 overflow-x-hidden bg-white font-body text-slate-800 antialiased; }
+  h1, h2, h3, h4 { @apply font-heading; }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-medical-teal ring-offset-2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8; }
+  .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-medical-teal px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-medical-tealDark; }
+  .btn-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-navy-950/15 bg-white px-5 py-3 text-sm font-semibold text-navy-950 transition hover:border-medical-teal hover:text-medical-teal; }
+  .btn-emergency { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-emergency px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-800; }
+  .section-space { @apply py-16 md:py-20 lg:py-24; }
+  .card { @apply rounded-card border border-slate-200/80 bg-white shadow-soft; }
+  .field { @apply min-h-12 w-full rounded-control border border-slate-300 bg-white px-4 py-3 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-medical-teal focus:ring-2 focus:ring-medical-teal/20; }
+  .field-error { @apply border-red-600 focus:border-red-600 focus:ring-red-600/20; }
+}
